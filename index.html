@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>风轻 | 个人主页</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">风轻</a>
+            <ul class="nav-links">
+                <li><a href="#about">关于</a></li>
+                <li><a href="#skills">技能</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <header class="hero">
+        <div class="hero-bg-image"></div>
+        <div class="hero-overlay"></div>
+        
+        <!-- 漂浮装饰元素 -->
+        <div class="floating-elements">
+            <div class="float-item float-1"></div>
+            <div class="float-item float-2"></div>
+            <div class="float-item float-3"></div>
+            <div class="float-item float-4"></div>
+            <div class="float-item float-5"></div>
+        </div>
+        
+        <!-- 粒子效果容器 -->
+        <canvas id="particles"></canvas>
+        
+        <div class="hero-content">
+            <div class="title-wrapper">
+                <h1 class="title">
+                    <span class="char">风</span>
+                    <span class="char">轻</span>
+                </h1>
+                <div class="title-underline"></div>
+            </div>
+            <p class="subtitle">
+                <span class="typing-text"></span>
+                <span class="cursor">|</span>
+            </p>
+            <div class="hero-description">
+                <p>一竿一线，静享水边时光</p>
+            </div>
+            <div class="hero-cta">
+                <a href="#about" class="cta-btn">
+                    <span>了解更多</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <p>向下滚动</p>
+        </div>
+        
+        <!-- 底部波浪 -->
+        <div class="wave-bottom">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,60 C360,120 1080,0 1440,60 L1440,120 L0,120 Z" fill="#fafbfc"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- 关于我 / 爱好 -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">01</span>
+                <h2 class="section-title">关于我</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="lead">
+                        我是一名热爱<span class="highlight">台钓</span>的钓鱼爱好者。
+                    </p>
+                    <p>
+                        在繁忙的生活中，台钓是我寻找内心平静的方式。静坐水边，一竿一线，等待鱼儿上钩的过程让我学会耐心与专注。无论是清晨的薄雾还是黄昏的余晖，每一次出钓都是与自然对话的珍贵时刻。
+                    </p>
+                    <p>
+                        我享受调漂的精准、开饵的艺术，更享受中鱼瞬间那份纯粹的喜悦。钓鱼不仅是爱好，更是一种生活态度——从容、专注、静待花开。
+                    </p>
+                </div>
+                <div class="about-visual">
+                    <div class="fishing-icon">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 20 L50 60" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M50 60 Q70 70 75 50" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                            <path d="M75 50 L78 45" stroke="currentColor" stroke-width="1.5"/>
+                            <circle cx="50" cy="15" r="5" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <path d="M30 80 Q50 70 70 80" stroke="currentColor" stroke-width="2" fill="none" opacity="0.3"/>
+                            <path d="M25 85 Q50 75 75 85" stroke="currentColor" stroke-width="2" fill="none" opacity="0.2"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能展示（预留位置） -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">02</span>
+                <h2 class="section-title">技能展示</h2>
+            </div>
+            <div class="skills-placeholder">
+                <div class="placeholder-card">
+                    <div class="placeholder-icon">+</div>
+                    <p>技能内容待补充</p>
+                    <span>预留位置</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">03</span>
+                <h2 class="section-title">联系我</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>欢迎交流</h3>
+                    <p>如果您也是钓鱼爱好者，或者想与我交流，欢迎添加我的微信。</p>
+                    <div class="contact-decoration">
+                        <span class="line"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+                <div class="qr-container">
+                    <div class="qr-card">
+                        <div class="qr-placeholder">
+                            <!-- 请将您的微信二维码图片放在这里 -->
+                            <img src="wechat-qr.jpg" alt="微信二维码" id="wechat-qr">
+                            <div class="qr-fallback">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                                    <path d="M14 14h7v7h-7z" opacity="0.3"/>
+                                    <path d="M17 17h1v1h-1z"/>
+                                </svg>
+                                <p>请放置微信二维码图片<br>（命名为 wechat-qr.jpg）</p>
+                            </div>
+                        </div>
+                        <p class="qr-label">扫一扫添加微信</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 风轻. All rights reserved.</p>
+            <p class="footer-quote">"静水流深，竿起鱼跃"</p>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 导航栏滚动效果
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 检查二维码图片是否存在
+        const qrImg = document.getElementById('wechat-qr');
+        const qrFallback = document.querySelector('.qr-fallback');
+        
+        // 强制显示图片，隐藏 fallback
+        qrImg.style.display = 'block';
+        qrFallback.style.display = 'none';
+        
+        qrImg.onerror = function() {
+            this.style.display = 'none';
+            qrFallback.style.display = 'flex';
+        };
+
+        // 打字机效果
+        const typingText = document.querySelector('.typing-text');
+        const text = '享受台钓的宁静时光';
+        let charIndex = 0;
+        
+        function typeWriter() {
+            if (charIndex < text.length) {
+                typingText.textContent += text.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 150);
+            }
+        }
+        
+        // 页面加载后开始打字效果
+        setTimeout(typeWriter, 800);
+
+        // 粒子效果
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId;
+        let lastTime = 0;
+        const frameInterval = 1000 / 30; // 限制30fps以优化性能
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                if (this.x < 0 || this.x > canvas.width || 
+                    this.y < 0 || this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+            
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(52, 152, 219, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+        
+        // 创建粒子 - 根据屏幕大小调整数量
+        const particleCount = window.innerWidth < 768 ? 15 : 25;
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+        
+        function animate(currentTime) {
+            animationId = requestAnimationFrame(animate);
+            
+            const deltaTime = currentTime - lastTime;
+            if (deltaTime < frameInterval) return;
+            lastTime = currentTime - (deltaTime % frameInterval);
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            
+            // 绘制连线 - 限制距离检查以优化性能
+            for (let i = 0; i < particles.length; i++) {
+                let connections = 0;
+                for (let j = i + 1; j < particles.length && connections < 3; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 100) {
+                        connections++;
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(52, 152, 219, ${0.1 * (1 - distance / 100)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+        
+        // 使用 IntersectionObserver 优化性能
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animate(0);
+                } else {
+                    cancelAnimationFrame(animationId);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        heroObserver.observe(document.querySelector('.hero'));
+        
+        // 页面不可见时暂停动画
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                cancelAnimationFrame(animationId);
+            } else if (document.querySelector('.hero').getBoundingClientRect().bottom > 0) {
+                animate(0);
+            }
+        });
+
+        // 标题字符动画
+        const chars = document.querySelectorAll('.char');
+        chars.forEach((char, index) => {
+            char.style.animationDelay = `${index * 0.3}s`;
+        });
+
+        // 鼠标视差效果
+        document.addEventListener('mousemove', (e) => {
+            const floatItems = document.querySelectorAll('.float-item');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            floatItems.forEach((item, index) => {
+                const speed = (index + 1) * 10;
+                const xOffset = (0.5 - x) * speed;
+                const yOffset = (0.5 - y) * speed;
+                item.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
