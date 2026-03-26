@@ -10,6 +10,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- 鱼竿鼠标效果 -->
+    <div class="fishing-cursor" id="fishingCursor">
+        <div class="fishing-rod">
+            <div class="fishing-line">
+                <div class="fishing-hook"></div>
+            </div>
+        </div>
+    </div>
     <!-- 导航 -->
     <nav class="navbar">
         <div class="nav-container">
@@ -358,6 +366,90 @@
                 item.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
             });
         });
+
+        // 鱼竿鼠标跟随效果
+        const fishingCursor = document.getElementById('fishingCursor');
+        let cursorX = 0, cursorY = 0;
+        let currentX = 0, currentY = 0;
+        let rafId = null;
+        let isMoving = false;
+        let moveTimeout = null;
+        
+        // 检查是否为触摸设备
+        const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+        
+        if (!isTouchDevice && fishingCursor) {
+            document.addEventListener('mousemove', (e) => {
+                cursorX = e.clientX;
+                cursorY = e.clientY;
+                
+                if (!isMoving) {
+                    isMoving = true;
+                    animateCursor();
+                }
+                
+                // 清除之前的超时
+                clearTimeout(moveTimeout);
+                // 100ms 后停止动画以优化性能
+                moveTimeout = setTimeout(() => {
+                    isMoving = false;
+                    if (rafId) {
+                        cancelAnimationFrame(rafId);
+                        rafId = null;
+                    }
+                }, 100);
+            }, { passive: true });
+            
+            // 点击效果
+            document.addEventListener('mousedown', () => {
+                fishingCursor.classList.add('clicking');
+                createRipple(cursorX, cursorY);
+            });
+            
+            document.addEventListener('mouseup', () => {
+                setTimeout(() => {
+                    fishingCursor.classList.remove('clicking');
+                }, 200);
+            });
+            
+            // 鼠标离开窗口时隐藏
+            document.addEventListener('mouseleave', () => {
+                fishingCursor.style.opacity = '0';
+            });
+            
+            document.addEventListener('mouseenter', () => {
+                fishingCursor.style.opacity = '1';
+            });
+        }
+        
+        function animateCursor() {
+            if (!isMoving) return;
+            
+            // 平滑跟随（缓动效果）
+            const dx = cursorX - currentX;
+            const dy = cursorY - currentY;
+            
+            currentX += dx * 0.15;
+            currentY += dy * 0.15;
+            
+            // 偏移量让鱼竿把手对准鼠标位置
+            fishingCursor.style.transform = `translate(${currentX - 6}px, ${currentY - 110}px)`;
+            
+            rafId = requestAnimationFrame(animateCursor);
+        }
+        
+        // 创建水波纹效果
+        function createRipple(x, y) {
+            const ripple = document.createElement('div');
+            ripple.className = 'fishing-ripple';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 800);
+        }
     </script>
 </body>
 </html>
